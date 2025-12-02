@@ -109,24 +109,22 @@ module.exports = defineConfig({
       },
     }] : []),
     {
-      resolve: '@medusajs/medusa/file',
+      resolve: "@medusajs/medusa/file",
       options: {
         providers: [
-          ...(S3_ENDPOINT && S3_ACCESS_KEY_ID && S3_SECRET_ACCESS_KEY ? [{
-            resolve: '@medusajs/medusa/file-s3',
-            id: 's3',
+          {
+            resolve: "@medusajs/medusa/file-s3",
+            id: "s3",
             options: {
-              file_url: S3_FILE_URL,
-              access_key_id: S3_ACCESS_KEY_ID,
-              secret_access_key: S3_SECRET_ACCESS_KEY,
-              region: S3_REGION,
-              bucket: S3_BUCKET,
-              endpoint: S3_ENDPOINT,
-              additional_client_config: {
-                forcePathStyle: true,
-              },
+              file_url: process.env.S3_FILE_URL,
+              access_key_id: process.env.S3_ACCESS_KEY_ID,
+              secret_access_key: process.env.S3_SECRET_ACCESS_KEY,
+              region: process.env.S3_REGION,
+              bucket: process.env.S3_BUCKET,
+              endpoint: process.env.S3_ENDPOINT,
+              // additional_client_config, prefix, cache_control, presigned_url_expires, ...
             },
-          }] : []),
+          },
         ],
       },
     },
